@@ -4,10 +4,16 @@ require("dotenv").config();
 const express = require("express");
 // Importa o pool de conexões que criamos no database.js
 const pool = require("./config/database");
+const servicosRoutes = require("./routes/servicosRoutes");
 
 const app = express();
 // Usa a porta do .env; se não existir, usa 3000
 const PORT = process.env.PORT || 3000;
+// Permite o servidor ler JSON que chega no corpo dos pedidos
+app.use(express.json());
+
+// Tudo que começar com /servicos vai para o arquivo de rotas de serviços
+app.use("/servicos", servicosRoutes);
 
 app.get("/", (req, res) => {
   res.json({ mensagem: "API do Projeto Studio funcionando!" });
