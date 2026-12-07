@@ -1,23 +1,29 @@
-// Importa a biblioteca Express, que instalamos com o npm
+// Carrega as variáveis do .env
+require("dotenv").config();
+
 const express = require("express");
+// Importa o pool de conexões que criamos no database.js
+const pool = require("./config/database");
 
-// Cria a aplicação: é ela que vai receber os pedidos e mandar respostas
 const app = express();
+// Usa a porta do .env; se não existir, usa 3000
+const PORT = process.env.PORT || 3000;
 
-// Porta onde o servidor vai "morar" (o número do apartamento)
-const PORT = 3000;
-
-// Cria uma ROTA: quando alguém fizer um pedido GET no endereço "/"
-// (a página principal), esta função é executada.
-// req = request (o pedido que chegou)
-// res = response (a resposta que vamos mandar de volta)
 app.get("/", (req, res) => {
-  // Responde com um JSON
   res.json({ mensagem: "API do Projeto Studio funcionando!" });
 });
 
-// Liga o servidor: ocupa a porta e fica escutando os pedidos.
-// A função de dentro roda uma vez, quando o servidor acabar de ligar.
+// Rota de teste: pergunta ao banco quantas tabelas existem
+app.get("/teste-banco", async (req, res) => {
+  try {
+    const [linhas] = await pool.query("SHOW TABLES");
+    res.json({ conectado: true, tabelas: linhas });
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ conectado: false, erro: erro.message });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
