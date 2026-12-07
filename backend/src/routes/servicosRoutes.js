@@ -9,5 +9,8 @@ const servicosController = require("../controllers/servicosController");
 // GET em /servicos → executa a função listar
 router.get("/", servicosController.listar);
 
+// POST em /servicos → executa a função criar
+router.post("/", servicosController.criar);
+
 // Exporta o router para o server.js usar
 module.exports = router;
