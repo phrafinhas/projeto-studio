@@ -12,5 +12,11 @@ router.get("/", servicosController.listar);
 // POST em /servicos → executa a função criar
 router.post("/", servicosController.criar);
 
+
+// PUT em /servicos/:id → executa a função atualizar
+router.put("/:id", servicosController.atualizar);
+
 // Exporta o router para o server.js usar
+
+
 module.exports = router;

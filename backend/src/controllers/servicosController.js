@@ -49,6 +49,42 @@ async function criar(req, res) {
 
 
 
+// Função que edita um serviço existente
+async function atualizar(req, res) {
+  // Pega o id que veio no endereço, ex.: /servicos/2 → id = "2"
+  const { id } = req.params;
+
+  // Pega os novos dados que chegaram no corpo do pedido
+  const { nome, descricao, preco, duracao_minutos } = req.body;
+
+  // Mesma validação do cadastro
+  if (!nome || preco === undefined || !duracao_minutos) {
+    return res
+      .status(400)
+      .json({ erro: "Nome, preço e duração são obrigatórios" });
+  }
+
+  try {
+    const [resultado] = await pool.query(
+      "UPDATE servicos SET nome = ?, descricao = ?, preco = ?, duracao_minutos = ? WHERE id = ?",
+      [nome, descricao, preco, duracao_minutos, id]
+    );
+
+    // affectedRows = quantas linhas o banco alterou.
+    // Se for 0, não existe serviço com esse id
+    if (resultado.affectedRows === 0) {
+      // 404 = não encontrado
+      return res.status(404).json({ erro: "Serviço não encontrado" });
+    }
+
+    res.json({ id: Number(id), nome, descricao, preco, duracao_minutos });
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: "Erro ao atualizar serviço" });
+  }
+}
+
+
 // Exporta a função para a rota poder usar
-module.exports = { listar, criar };
+module.exports = { listar, criar, atualizar };
 
