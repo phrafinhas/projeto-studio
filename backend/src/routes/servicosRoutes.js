@@ -21,6 +21,10 @@ router.put("/:id", servicosController.atualizar);
 router.get("/:id", servicosController.buscarPorId);
 
 
+// DELETE em /servicos/:id → executa a função desativar
+router.delete("/:id", servicosController.desativar);
+
+
 // Exporta o router para o server.js usar
 
 

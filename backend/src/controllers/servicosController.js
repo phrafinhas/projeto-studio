@@ -110,6 +110,32 @@ async function buscarPorId(req, res) {
 }
 
 
+// Função que desativa um serviço (exclusão lógica)
+async function desativar(req, res) {
+  // Pega o id do endereço, ex.: /servicos/4 → id = "4"
+  const { id } = req.params;
+
+  try {
+    // Não apaga a linha: só marca o serviço como inativo
+    const [resultado] = await pool.query(
+      "UPDATE servicos SET ativo = FALSE WHERE id = ?",
+      [id]
+    );
+
+    // Se nenhuma linha mudou, o serviço não existe
+    if (resultado.affectedRows === 0) {
+      return res.status(404).json({ erro: "Serviço não encontrado" });
+    }
+
+    // 204 = deu certo, e não há nada para devolver
+    res.status(204).send();
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: "Erro ao desativar serviço" });
+  }
+}
+
+
 // Exporta a função para a rota poder usar
-module.exports = { listar, criar, atualizar,buscarPorId };
+module.exports = { listar, criar, atualizar,buscarPorId, desativar };
 
