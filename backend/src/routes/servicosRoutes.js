@@ -16,6 +16,11 @@ router.post("/", servicosController.criar);
 // PUT em /servicos/:id → executa a função atualizar
 router.put("/:id", servicosController.atualizar);
 
+
+// GET em /servicos/:id → executa a função buscarPorId
+router.get("/:id", servicosController.buscarPorId);
+
+
 // Exporta o router para o server.js usar
 
 

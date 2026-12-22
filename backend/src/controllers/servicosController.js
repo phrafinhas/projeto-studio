@@ -85,6 +85,31 @@ async function atualizar(req, res) {
 }
 
 
+// Função que busca um serviço só, pelo id
+async function buscarPorId(req, res) {
+  // Pega o id que veio no endereço, ex.: /servicos/4 → id = "4"
+  const { id } = req.params;
+
+  try {
+    const [servicos] = await pool.query(
+      "SELECT * FROM servicos WHERE id = ?",
+      [id]
+    );
+
+    // O banco sempre devolve uma lista. Se ela vier vazia, não existe
+    if (servicos.length === 0) {
+      return res.status(404).json({ erro: "Serviço não encontrado" });
+    }
+
+    // Devolve só o primeiro item, e não a lista
+    res.json(servicos[0]);
+  } catch (erro) {
+    console.error(erro);
+    res.status(500).json({ erro: "Erro ao buscar serviço" });
+  }
+}
+
+
 // Exporta a função para a rota poder usar
-module.exports = { listar, criar, atualizar };
+module.exports = { listar, criar, atualizar,buscarPorId };
 
